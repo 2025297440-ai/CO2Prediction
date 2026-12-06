@@ -1,6 +1,6 @@
-"""教学楼 AI 新风智能优化平台——比赛答辩展示页。
+"""智慧社区活动中心 AI 新风智能优化平台——比赛答辩展示页。
 
-运行方式：streamlit run co2_ai_platform.py
+运行方式：streamlit run co2app.py
 本页面只读取已有 CSV、模型权重和成果图片，不执行模型训练或修改模型。
 """
 
@@ -17,7 +17,7 @@ import streamlit as st
 
 
 st.set_page_config(
-    page_title="教学楼AI新风智能优化平台",
+    page_title="智慧社区活动中心AI新风智能优化平台",
     page_icon="🏢",
     layout="wide",
     initial_sidebar_state="collapsed",
@@ -177,7 +177,7 @@ def render_missing(message: str, expected: str) -> None:
 
 st.markdown(
     """<div class="hero"><div class="eyebrow">SMART BUILDING · AI VENTILATION</div>
-    <h1>教学楼AI新风智能优化平台</h1>
+    <h1>智慧社区活动中心AI新风智能优化平台</h1>
     <p>基于传感器数据与LSTM预测模型的空气质量预测与新风优化</p></div>""",
     unsafe_allow_html=True,
 )
@@ -200,7 +200,7 @@ m5.markdown(
 df, data_error = load_sensor_data(str(DATA_FILE))
 st.markdown('<div class="tier-label">LEVEL 02 · 环境数据感知基础</div>', unsafe_allow_html=True)
 section("01", "数据采集与环境感知模块", "MULTI-SOURCE SENSING")
-st.markdown('<p class="caption">系统通过多源传感器数据感知教室环境状态。</p>', unsafe_allow_html=True)
+st.markdown('<p class="caption">系统通过多源传感器数据感知活动室环境状态。</p>', unsafe_allow_html=True)
 
 if df is None:
     render_missing(data_error or "数据不可用", "outputs/co2_data.csv")
@@ -208,7 +208,7 @@ else:
     time_col = find_column(df, ["timestamp", "datetime", "time", "date", "时间", "日期"])
     parsed = pd.to_datetime(df[time_col], errors="coerce") if time_col else pd.Series(dtype="datetime64[ns]")
     if not time_col or parsed.notna().mean() <= 0.8:
-        st.warning("CSV 时间字段无法识别，暂不能进行典型教学日筛选。", icon="⚠️")
+        st.warning("CSV 时间字段无法识别，暂不能进行典型活动日筛选。", icon="⚠️")
     else:
         view_df = df.copy()
         view_df["_display_time"] = parsed
@@ -218,7 +218,7 @@ else:
         select_col, range_col = st.columns([1, 2])
         with select_col:
             selected_date = st.selectbox(
-                "选择典型教学日",
+                "选择典型活动日",
                 options=available_dates,
                 format_func=lambda value: value.strftime("%Y-%m-%d"),
                 help="日期来自 outputs/co2_data.csv 的时间字段",
@@ -231,7 +231,7 @@ else:
                 value=(time(8, 0), time(18, 0)),
                 step=timedelta(minutes=30),
                 format="HH:mm",
-                help="默认显示教学楼典型运行时段 08:00–18:00",
+                help="默认显示智慧社区活动中心典型运行时段 08:00–18:00",
             )
 
         start_time, end_time = selected_times
@@ -318,7 +318,7 @@ else:
                     return labels[1]
                 return labels[2]
 
-            people_state = trend_text(occupancy_col, 2, ("人员进入，教室负荷上升", "人员离开，教室负荷下降", "人员负荷总体平稳"))
+            people_state = trend_text(occupancy_col, 2, ("人员进入，活动室负荷上升", "人员离开，活动室负荷下降", "人员负荷总体平稳"))
             co2_state = trend_text(co2_col, 30, ("CO₂ 浓度呈上升趋势", "CO₂ 浓度逐步回落", "CO₂ 浓度保持平稳"))
             air_state = trend_text(fresh_air_col, 5, ("新风响应增强", "新风负荷适度降低", "新风维持稳定运行"))
 
@@ -482,4 +482,4 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-st.caption("教学楼 AI 新风智能优化平台 · CO₂-AI-Project · 比赛答辩展示界面")
+st.caption("智慧社区活动中心 AI 新风智能优化平台 · CO₂-AI-Project · 比赛答辩展示界面")

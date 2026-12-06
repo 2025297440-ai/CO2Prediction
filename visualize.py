@@ -63,13 +63,13 @@ def plot_daily_curves(day_df: pd.DataFrame, chosen_date: str) -> None:
 
     # 1) CO2 浓度曲线
     axes[0].plot(day_df["timestamp"], day_df["co2"], color="#d62728", linewidth=1.8)
-    axes[0].set_title(f"教学楼教室 CO2 日变化曲线（{chosen_date}）", fontsize=16)
+    axes[0].set_title(f"智慧社区活动中心活动室 CO2 日变化曲线（{chosen_date}）", fontsize=16)
     axes[0].set_ylabel("CO2浓度 (ppm)", fontsize=12)
     axes[0].grid(True, linestyle="--", alpha=0.35)
 
     # 2) occupancy 人数曲线
     axes[1].plot(day_df["timestamp"], day_df["occupancy"], color="#1f77b4", linewidth=1.8)
-    axes[1].set_title("同日教室人数变化曲线", fontsize=16)
+    axes[1].set_title("同日活动室人数变化曲线", fontsize=16)
     axes[1].set_ylabel("人数 (人)", fontsize=12)
     axes[1].grid(True, linestyle="--", alpha=0.35)
 
